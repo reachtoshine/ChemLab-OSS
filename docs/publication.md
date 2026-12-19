@@ -1,0 +1,14 @@
+# Publication gates
+
+ChemLab 1.0.0-rc.2 is an internal Windows candidate. The existing private repository contains generated artifacts, dependency copies, derived datasets and workstation metadata in its Git history. The reviewed source baseline is published independently of that history. [Redistribution review](REDISTRIBUTION.md)
+
+## Source and binary decisions
+
+1. Retain the copyright holder and license notice with the public source. The maintainer approved GPL-3.0-only for original ChemLab material.
+2. Verify the exact redistribution grant for the downloaded NUBASE2020 ASCII table, transformed PDG 2025 rows, and the two NIST Chemistry WebBook SRD 69 boiling points in the offline catalog. Obtain permission or use cleared replacements. Check online-service terms before redistributing cached PubChem records. Keep data and tooling attributions with the material they cover.
+3. Review the proposed public tree separately from this history. Exclude generated builds, software environments, unlicensed tools, internal captures and local project files. Verify the eight intentional migration fixtures, documentation links, and app build from a clean source directory. Review the screenshot selected for the public README. Run redacted source and history scans on the actual public baseline.
+4. Match exact Qt, Python, wheels, NSIS and Microsoft runtime files to their terms and patches. Review unresolved DLLs and embedded dependencies in the payload inventory. Provide GPL-covered corresponding source with a compliant delivery method, including matching Qt and required scripts, patches and installation information where applicable. The project's source fingerprint is evidence for this review. It omits Qt upstream source and is insufficient by itself.
+5. Check current Qt and CPython security advisories against the deployed modules and runtime independently of Python-wheel auditing. Validate on clean Windows x64 with no developer Qt or Python, on a supported graphics driver and with the VC runtime present and absent. Record startup, 2D and 3D behavior, install/uninstall and SHA-256. Record Authenticode status separately.
+6. Approve a public visibility change, hosting location, release publication and any program submission individually. Configure a monitored private vulnerability channel and review branch protections. The candidate workflow can create a protected, opt-in draft for an existing, verified tag after all checks. Publication remains a maintainer action.
+
+[Third-party notices](../THIRD_PARTY_NOTICES.md) · [GPLv3 distribution conditions](https://www.gnu.org/licenses/gpl-3.0.html) · [Qt release advisories and patches](https://download.qt.io/official_releases/qt/6.12/) · [Microsoft redistribution](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)

@@ -1,0 +1,80 @@
+name: Source verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    name: Windows x64 / Python and Qt
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11.9'
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: '6.12.0'
+          arch: win64_msvc2022_64
+          # Qt 6.11+ moved Windows x64 packages to architecture-specific directories.
+          aqtsource: 'git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4'
+          py7zrversion: '==1.1.4'
+          archives: qtbase qtdeclarative qtsvg
+      - name: Python environment and pinned science data
+        run: ./packaging/windows/setup-dev.ps1 -Package -PythonPath (Get-Command python.exe).Source
+      - name: Worker, numerical regressions and release helper tests
+        run: |
+          ./.venv/Scripts/python.exe -m pytest -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./.venv/Scripts/python.exe packaging/windows/collect_licenses.py --requirements requirements-build.txt --check-only
+      - name: Audit installed development and packaging dependencies
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m venv build/audit
+          ./build/audit/Scripts/python.exe -m pip install pip-audit==2.10.1
+          ./build/audit/Scripts/python.exe -m pip_audit --progress-spinner off --path .venv/Lib/site-packages
+      - name: Build Debug tests and Release executable
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $python = (Resolve-Path .venv/Scripts/python.exe).Path
+          ./.venv/Scripts/python.exe -c "import rdkit"
+          cmake -S . -B build -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR" "-DCHEMLAB_TEST_PYTHON=$python" -DCMAKE_DISABLE_FIND_PACKAGE_Qt6Quick3D=ON
+          cmake --build build --config Debug -- /m:2
+          ctest --test-dir build -C Debug --output-on-failure -E '^ChemistryGuiTests$'
+          cmake --build build --config Release --target ChemLab -- /m:2
+      - name: Headless Qt and worker integration
+        run: |
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          $env:CHEMLAB_PYTHON = (Resolve-Path .venv/Scripts/python.exe).Path
+          $env:CHEMLAB_WORKER = (Resolve-Path engines/chemistry/worker.py).Path
+          $log = 'build/gui-ci.txt'
+          ./build/Debug/ChemistryGuiTests.exe -o "$log,txt" importEthanolBySmilesAndAnalyze invalidStructureIsReportedAndAppRecovers reactionWorkspaceRoundTrip simulatorWorkflow
+          $code = $LASTEXITCODE
+          Get-Content $log
+          if ($code -ne 0 -or -not (Select-String -Path $log -Pattern 'Totals: 6 passed, 0 failed, 0 skipped')) {
+            throw 'The required Qt and worker tests did not all run and pass.'
+          }
+      - name: QML tests
+        run: |
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          & "$env:QT_ROOT_DIR/bin/qmltestrunner.exe" -input tests/qml
+  static-and-dependency-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.17.7
+      - run: ruff check --select F63,F7,F82 engines packaging tests tools
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm audit --audit-level=high

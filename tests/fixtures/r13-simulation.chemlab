@@ -1,0 +1,442 @@
+{
+  "format": "ChemLab",
+  "metadata": {
+    "chemlab_version": "0.2.0-r13",
+    "created_utc": "2026-11-18T00:00:00Z",
+    "modified_utc": "2026-11-18T00:00:00Z",
+    "rdkit_versions": [],
+    "units": {
+      "angle": "degree",
+      "coordinates": "angstrom",
+      "editor": "canvas",
+      "energy": "kcal/mol",
+      "temperature": "K"
+    }
+  },
+  "min_reader_version": 4,
+  "schema_version": 4,
+  "session": {
+    "graph": {
+      "atoms": [],
+      "bonds": [],
+      "next_atom_id": 1,
+      "next_bond_id": 1
+    },
+    "reaction": {
+      "reactants": [
+        {
+          "formula": "CaCO3",
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "formula": "CaO",
+          "coefficient": 1
+        },
+        {
+          "formula": "CO2",
+          "coefficient": 1
+        }
+      ],
+      "simulation": {
+        "preset_id": "carbonate-decomposition",
+        "amounts": [
+          {
+            "value": "1",
+            "purity": "100",
+            "unit": "mol"
+          }
+        ],
+        "measured": {
+          "index": 1,
+          "value": "0.75",
+          "unit": "mol"
+        },
+        "gas": {
+          "reactants": [
+            false
+          ],
+          "products": [
+            false,
+            true
+          ],
+          "side": "product",
+          "index": 1,
+          "temperature": "298.15",
+          "pressure": "1"
+        },
+        "kinetics": {
+          "model": "reversible",
+          "a0": "1",
+          "b0": "0.25",
+          "kf": "0",
+          "kr": "0",
+          "duration": "60",
+          "arrhenius": false,
+          "tref": "298.15",
+          "temperature": "298.15",
+          "ea_forward": "40",
+          "ea_reverse": "35"
+        },
+        "stoich_result": {
+          "operation": "amounts",
+          "inputs": {
+            "operation": "amounts",
+            "reaction": {
+              "reactants": [
+                {
+                  "formula": "CaCO3",
+                  "coefficient": 1
+                }
+              ],
+              "products": [
+                {
+                  "formula": "CaO",
+                  "coefficient": 1
+                },
+                {
+                  "formula": "CO2",
+                  "coefficient": 1
+                }
+              ]
+            },
+            "amounts": [
+              {
+                "unit": "mol",
+                "value": 1,
+                "purity_percent": 100
+              }
+            ],
+            "measured": {
+              "product_index": 1,
+              "value": 0.75,
+              "unit": "mol"
+            },
+            "gas": {
+              "product_index": 1,
+              "temperature_k": 298.15,
+              "pressure_atm": 1
+            },
+            "gas_product_indices": [
+              1
+            ],
+            "gas_reactant_indices": []
+          },
+          "units": {
+            "amount": "mol",
+            "mass": "g",
+            "molar_mass": "g/mol",
+            "purity": "%",
+            "temperature": "K",
+            "pressure": "atm",
+            "volume": "L",
+            "yield": "%"
+          },
+          "source": "OpenStax Chemistry 2e §4.4 · RDKit 2026.09.1 원자량 · CIAAW 표준 원자량 적용 범위 · NIST CODATA 2022 기체 상수",
+          "assumptions": "입력량에 순도를 적용하고 g은 몰 질량으로 나눕니다. 각 반응물의 mol을 계수로 나눈 최솟값이 반응 진행량입니다. 진행량에 계수를 곱하면 소비량과 이론 생성량을 얻습니다. 부반응이 없고 한계 반응물이 모두 소모된다고 가정합니다.",
+          "reactants": [
+            {
+              "formula": "CaCO3",
+              "coefficient": 1,
+              "molar_mass": 100.086,
+              "initial_mol": 1.0,
+              "purity_percent": 100.0,
+              "ratio_mol": 1.0,
+              "consumed_mol": 1.0,
+              "remaining_mol": 0.0,
+              "initial_g": 100.086,
+              "consumed_g": 100.086,
+              "remaining_g": 0.0
+            }
+          ],
+          "products": [
+            {
+              "formula": "CaO",
+              "coefficient": 1,
+              "molar_mass": 56.077000000000005,
+              "theoretical_mol": 1.0,
+              "theoretical_g": 56.077000000000005
+            },
+            {
+              "formula": "CO2",
+              "coefficient": 1,
+              "molar_mass": 44.009,
+              "theoretical_mol": 1.0,
+              "theoretical_g": 44.009
+            }
+          ],
+          "limiting_indices": [
+            0
+          ],
+          "extent_mol": 1.0,
+          "measured": {
+            "product_index": 1,
+            "value": 0.75,
+            "unit": "mol",
+            "measured_mol": 0.75,
+            "yield_percent": 75.0
+          },
+          "gas": {
+            "product_index": 1,
+            "basis": "theoretical",
+            "formula": "CO2",
+            "temperature_k": 298.15,
+            "pressure_atm": 1.0,
+            "amount_mol": 1.0,
+            "r_l_atm_mol_k": 0.08205736608095968,
+            "volume_l": 24.465403697038127
+          },
+          "csv": "role,formula,coefficient,molar mass (g/mol),input value,input unit,purity (%),initial (mol),initial (g),n/ν (mol),limiting,consumed (mol),consumed (g),remaining (mol),remaining (g),theoretical (mol),theoretical (g),extent (mol),measured value,measured unit,measured (mol),yield (%),gas basis,gas amount (mol),T (K),P (atm),gas volume (L)\nreactants,CaCO3,1,100.086,1,mol,100.0,1.0,100.086,1.0,True,1.0,100.086,0.0,0.0,,,1.0,,,,,,,,,\nproducts,CaO,1,56.077000000000005,,,,,,,,,,,,1.0,56.077000000000005,1.0,,,,,,,,,\nproducts,CO2,1,44.009,,,,,,,,,,,,1.0,44.009,1.0,0.75,mol,0.75,75.0,theoretical,1.0,298.15,1.0,24.465403697038127\n"
+        },
+        "kinetic_result": {
+          "operation": "kinetics",
+          "model": "reversible",
+          "inputs": {
+            "operation": "kinetics",
+            "model": "reversible",
+            "a0_m": 1,
+            "b0_m": 0.25,
+            "duration_s": 60,
+            "points": 11,
+            "kf_s": 0,
+            "kr_s": 0,
+            "run_label": "Run 2"
+          },
+          "run_label": "Run 2",
+          "source": "ChemLab 교육용 1차 속도식의 해석해 · OpenStax Chemistry 2e §12.4–12.5",
+          "assumptions": "A와 B는 닫힌 계에서 일정한 부피와 온도로 1:1 전환되는 가상 물질입니다. 입력한 1차 속도 상수로 농도와 순간 속도를 계산합니다. 반감기는 평형과의 농도 차이가 절반이 되는 시간입니다. 반응이 정지하여 초기 농도가 유지되고 반감기는 정의되지 않습니다.",
+          "units": {
+            "time": "s",
+            "concentration": "mol/L",
+            "rate_constant": "s^-1",
+            "rate": "mol/(L s)",
+            "temperature": "K",
+            "activation_energy": "kJ/mol",
+            "equilibrium_constant": "1"
+          },
+          "kf_s": 0.0,
+          "kr_s": 0.0,
+          "half_life_s": null,
+          "equilibrium_constant": null,
+          "equilibrium_a_m": 1.0,
+          "equilibrium_b_m": 0.25,
+          "equilibrium_forward_m_s": 0.0,
+          "equilibrium_reverse_m_s": 0.0,
+          "points": [
+            {
+              "time_s": 0.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 6.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 12.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 18.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 24.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 30.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 36.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 42.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 48.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 54.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            },
+            {
+              "time_s": 60.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.0,
+              "reverse_m_s": 0.0
+            }
+          ],
+          "csv": "run_label,model,A0 (mol/L),B0 (mol/L),kf_ref (s^-1),kr_ref (s^-1),Tref (K),T (K),Ea_forward (kJ/mol),Ea_reverse (kJ/mol),kf (s^-1),kr (s^-1),duration (s),half-life (s),K (1),time (s),A (mol/L),B (mol/L),forward (mol/(L s)),reverse (mol/(L s))\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,0.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,6.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,12.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,18.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,24.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,30.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,36.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,42.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,48.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,54.0,1.0,0.25,0.0,0.0\nRun 2,reversible,1.0,0.25,0,0,,,,,0.0,0.0,60.0,,,60.0,1.0,0.25,0.0,0.0\n"
+        },
+        "comparison": {
+          "operation": "kinetics",
+          "model": "reversible",
+          "inputs": {
+            "operation": "kinetics",
+            "model": "reversible",
+            "a0_m": 1,
+            "b0_m": 0.25,
+            "duration_s": 60,
+            "points": 11,
+            "kf_s": 0.1,
+            "kr_s": 0.05,
+            "run_label": "Run 1",
+            "arrhenius": {
+              "reference_k": 298.15,
+              "temperature_k": 305,
+              "ea_forward_kj_mol": 40,
+              "ea_reverse_kj_mol": 35
+            }
+          },
+          "run_label": "Run 1",
+          "source": "ChemLab 교육용 1차 속도식의 해석해 · OpenStax Chemistry 2e §12.4–12.5",
+          "assumptions": "A와 B는 닫힌 계에서 일정한 부피와 온도로 1:1 전환되는 가상 물질입니다. 입력한 1차 속도 상수로 농도와 순간 속도를 계산합니다. 반감기는 평형과의 농도 차이가 절반이 되는 시간입니다.",
+          "units": {
+            "time": "s",
+            "concentration": "mol/L",
+            "rate_constant": "s^-1",
+            "rate": "mol/(L s)",
+            "temperature": "K",
+            "activation_energy": "kJ/mol",
+            "equilibrium_constant": "1"
+          },
+          "kf_s": 0.14367657863412733,
+          "kr_s": 0.06865666990213945,
+          "half_life_s": 3.264430725466694,
+          "equilibrium_constant": 2.0926820196627416,
+          "equilibrium_a_m": 0.40417992928232344,
+          "equilibrium_b_m": 0.8458200707176766,
+          "equilibrium_forward_m_s": 0.05807118939186777,
+          "equilibrium_reverse_m_s": 0.05807118939186777,
+          "points": [
+            {
+              "time_s": 0.0,
+              "a_m": 1.0,
+              "b_m": 0.25,
+              "forward_m_s": 0.14367657863412733,
+              "reverse_m_s": 0.017164167475534862
+            },
+            {
+              "time_s": 6.0,
+              "a_m": 0.5708371671732504,
+              "b_m": 0.6791628328267496,
+              "forward_m_s": 0.08201593113665,
+              "reverse_m_s": 0.04662905842318807
+            },
+            {
+              "time_s": 12.0,
+              "a_m": 0.45079573883029306,
+              "b_m": 0.799204261169707,
+              "forward_m_s": 0.06476878941798013,
+              "reverse_m_s": 0.05487070314351182
+            },
+            {
+              "time_s": 18.0,
+              "a_m": 0.41721886912863704,
+              "b_m": 0.832781130871363,
+              "forward_m_s": 0.0599445796580023,
+              "reverse_m_s": 0.05717597920296556
+            },
+            {
+              "time_s": 24.0,
+              "a_m": 0.40782706002969005,
+              "b_m": 0.8421729399703101,
+              "forward_m_s": 0.05859519665948073,
+              "reverse_m_s": 0.05782078954005588
+            },
+            {
+              "time_s": 30.0,
+              "a_m": 0.40520007070832653,
+              "b_m": 0.8447999292916736,
+              "forward_m_s": 0.05821775982167883,
+              "reverse_m_s": 0.05800114987872918
+            },
+            {
+              "time_s": 36.0,
+              "a_m": 0.40446527373557595,
+              "b_m": 0.8455347262644242,
+              "forward_m_s": 0.058112186706643316,
+              "reverse_m_s": 0.05805159859193241
+            },
+            {
+              "time_s": 42.0,
+              "a_m": 0.4042597431737375,
+              "b_m": 0.8457402568262626,
+              "forward_m_s": 0.05808265677871361,
+              "reverse_m_s": 0.058065709635871356
+            },
+            {
+              "time_s": 48.0,
+              "a_m": 0.40420225408026517,
+              "b_m": 0.8457977459197349,
+              "forward_m_s": 0.05807439694245473,
+              "reverse_m_s": 0.058069656645584854
+            },
+            {
+              "time_s": 54.0,
+              "a_m": 0.4041861737667648,
+              "b_m": 0.8458138262332352,
+              "forward_m_s": 0.058072086578027635,
+              "reverse_m_s": 0.058070760666360764
+            },
+            {
+              "time_s": 60.0,
+              "a_m": 0.40418167593132065,
+              "b_m": 0.8458183240686794,
+              "forward_m_s": 0.058071440344419765,
+              "reverse_m_s": 0.058071069472764136
+            }
+          ],
+          "csv": "run_label,model,A0 (mol/L),B0 (mol/L),kf_ref (s^-1),kr_ref (s^-1),Tref (K),T (K),Ea_forward (kJ/mol),Ea_reverse (kJ/mol),kf (s^-1),kr (s^-1),duration (s),half-life (s),K (1),time (s),A (mol/L),B (mol/L),forward (mol/(L s)),reverse (mol/(L s))\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,0.0,1.0,0.25,0.14367657863412733,0.017164167475534862\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,6.0,0.5708371671732504,0.6791628328267496,0.08201593113665,0.04662905842318807\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,12.0,0.45079573883029306,0.799204261169707,0.06476878941798013,0.05487070314351182\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,18.0,0.41721886912863704,0.832781130871363,0.0599445796580023,0.05717597920296556\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,24.0,0.40782706002969005,0.8421729399703101,0.05859519665948073,0.05782078954005588\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,30.0,0.40520007070832653,0.8447999292916736,0.05821775982167883,0.05800114987872918\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,36.0,0.40446527373557595,0.8455347262644242,0.058112186706643316,0.05805159859193241\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,42.0,0.4042597431737375,0.8457402568262626,0.05808265677871361,0.058065709635871356\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,48.0,0.40420225408026517,0.8457977459197349,0.05807439694245473,0.058069656645584854\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,54.0,0.4041861737667648,0.8458138262332352,0.058072086578027635,0.058070760666360764\nRun 1,reversible,1.0,0.25,0.1,0.05,298.15,305,40,35,0.14367657863412733,0.06865666990213945,60.0,3.264430725466694,2.0926820196627416,60.0,0.40418167593132065,0.8458183240686794,0.058071440344419765,0.058071069472764136\n"
+        }
+      }
+    },
+    "runs": [],
+    "workspace": {
+      "active_conformer": -1,
+      "active_run": -1,
+      "aromatic": false,
+      "reference_conformer": -1,
+      "smiles": "",
+      "tab": 2,
+      "view": {},
+      "viewer_open": false
+    }
+  }
+}

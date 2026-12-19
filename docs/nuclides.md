@@ -1,0 +1,15 @@
+# Nuclide charts, nuclear masses and decay
+
+Use the atom tool or select one existing atom in the editor, then press the isotope button. Atom IDs, isotope labels, stereochemistry and coordinates stay in the molecular graph. The physics page can also be opened independently. Enter C, Carbon-14, C-14, ¹⁴₆C, 99mTc or Tc-99m. For an element-only search the initial selection favors high evaluated abundance. Selecting an isotope in the physics workspace does not label or replace an editor atom.
+
+In the chart the horizontal axis is N and the vertical axis is Z. One ground-state cell selects the list of all retained states at those coordinates. The inspector keeps separate identifiers and masses for excited levels. Wheel zoom, drag to pan and center the selection. Switch to the mass-number plot for binding energy per nucleon. The model nucleus illustrates counts and scale; nucleons in the visualization do not have assigned physical trajectories. Rotation, zoom and nucleon picking are available when Quick 3D is installed.
+
+Calculation conventions:
+
+- The neutral atomic mass is reconstructed from the mass excess of the selected level. For a bare nucleus the electron binding estimate in eV is 14.4381 Z^2.39 + 1.55468e-6 Z^5.35. Hydrogen-1 uses the CODATA proton mass. Precision of the displayed decimal representation can exceed the accuracy of the electronic correction. The measured uncertainty on mass excess does not include this approximation or covariance between constants.
+- The shell-model explanation refers to observed shell closures; the density estimate assumes a uniform sphere. These models are not structure determinations.
+- The first branch label is used for the chart overview, with the evaluated branch text retained in the inspector. Daughter links identify the immediate composition for recognized simple channels. Beta-delayed secondary emission and daughter level feeding require additional evaluation. In NUBASE, B+ combines positron emission and electron capture. Unobserved energetically allowed and observed but unquantified channels have different question-mark notation.
+- The Q values for C-14 beta decay, Na-22, Be-7 capture, Tc-99m, Be-8, three pp-I stages and hydrogen neutron capture are rest-energy balances. The electron capture example uses a free electron in the mass balance. The Na-22 example includes subsequent de-excitation. Core examples check charge, baryon and electron lepton number. No nuclear cross sections or transition probabilities are calculated.
+- Time quantities are converted to seconds, including a 365.25-day Julian year. A closed population uses event rates independent of elapsed age. Curves represent expectations, or independent Monte Carlo realizations for a specified seed. Chain curves count residual nuclei, not emitted particles. No missing branching fraction is silently distributed among known daughters.
+
+[Data preparation](physics-data.md) · [Original NUBASE evaluation, sections 2.5 and 2.6](https://doi.org/10.1088/1674-1137/abddae) · [Atomic Mass Data Center](https://www-nds.iaea.org/amdc/) · [CODATA constants](https://physics.nist.gov/cuu/Constants/).

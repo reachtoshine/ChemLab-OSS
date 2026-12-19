@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemLab · Chemistry you can inspect</title>
+<meta name="description" content="ChemLab is a scientific desktop workbench and classroom chemistry simulator.">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="./"><img src="mark.svg" alt="">ChemLab</a><nav aria-label="Main"><a href="#desktop">Desktop</a><a href="#experiment">Experiment</a><a href="https://github.com/reachtoshine/ChemLab-OSS">Source</a></nav></header>
+<main>
+<section class="intro">
+  <div><p class="eyebrow">Scientific workbench for Windows</p><h1>Chemistry you can inspect.</h1><p class="lead">Draw molecules, examine their structure, and compare classroom models. ChemLab keeps calculations, assumptions, and project inputs together.</p><div class="actions"><a class="primary" href="#experiment">Try the kinetics experiment</a><a href="https://github.com/reachtoshine/ChemLab-OSS/releases">Release notes ↗</a></div></div>
+  <figure id="desktop"><img src="desktop.jpg" width="1470" height="829" alt="ChemLab molecule editor on Windows displaying a caffeine structure"><figcaption>Desktop molecule editor · Windows release candidate</figcaption></figure>
+</section>
+<section id="experiment" aria-labelledby="experiment-title">
+  <div class="section-title"><p class="eyebrow">Browser experiment</p><h2 id="experiment-title">A first-order reaction</h2><p>Change the rate constant and observe how a closed system converts A into B. The total concentration stays constant.</p></div>
+  <div class="bench">
+    <form aria-label="Experiment settings">
+      <label for="initial">Initial A concentration <output id="initial-value" for="initial"></output></label>
+      <input id="initial" type="range" min="0.25" max="2" step="0.05" value="1">
+      <label for="rate">Rate constant <output id="rate-value" for="rate"></output></label>
+      <input id="rate" type="range" min="0.05" max="0.8" step="0.01" value="0.23">
+      <label for="time">Observation time <output id="time-value" for="time"></output></label>
+      <input id="time" type="range" min="0" max="15" step="0.1" value="3">
+      <button type="reset">Reset experiment</button>
+    </form>
+    <div class="results"><div class="legend"><span class="a">A · Reactant</span><span class="b">B · Product</span></div>
+      <canvas id="chart" role="img" aria-label="Concentration curves for A and B over 15 seconds"></canvas>
+      <dl aria-live="polite"><div><dt>A at selected time</dt><dd id="a-result"></dd></div><div><dt>B at selected time</dt><dd id="b-result"></dd></div><div><dt>Half-life</dt><dd id="half-result"></dd></div></dl>
+    </div>
+  </div>
+  <details><summary>Model assumptions</summary><p>A → B is irreversible and first order. The volume is fixed, B starts at zero, and k is constant. A(t) = A(0) exp(−kt) and B(t) = A(0) − A(t). This exercise runs locally with JavaScript and uses the same analytic teaching model as the desktop simulator.</p></details>
+</section>
+</main>
+<footer><span>ChemLab · GPL-3.0-only</span><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/USER_GUIDE.md">User guide ↗</a></footer>
+<script type="module" src="demo.mjs"></script>
+</html>
