@@ -12,8 +12,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: project-python
         with:
           python-version: '3.11.9'
+          architecture: x64
       - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         with:
           version: '6.12.0'
@@ -23,7 +25,9 @@ jobs:
           py7zrversion: '==1.1.4'
           archives: qtbase qtdeclarative qtsvg
       - name: Python environment and pinned science data
-        run: ./packaging/windows/setup-dev.ps1 -Package -PythonPath (Get-Command python.exe).Source
+        env:
+          PROJECT_PYTHON: ${{ steps.project-python.outputs.python-path }}
+        run: ./packaging/windows/setup-dev.ps1 -Package -PythonPath $env:PROJECT_PYTHON
       - name: Worker, numerical regressions and release helper tests
         run: |
           ./.venv/Scripts/python.exe -m pytest -v
@@ -32,7 +36,7 @@ jobs:
       - name: Audit installed development and packaging dependencies
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          python -m venv build/audit
+          ./.venv/Scripts/python.exe -m venv build/audit
           ./build/audit/Scripts/python.exe -m pip install pip-audit==2.10.1
           ./build/audit/Scripts/python.exe -m pip_audit --progress-spinner off --path .venv/Lib/site-packages
       - name: Build Debug tests and Release executable
