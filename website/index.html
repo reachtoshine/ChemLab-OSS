@@ -3,35 +3,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChemLab · Chemistry you can inspect</title>
-<meta name="description" content="ChemLab is a scientific desktop workbench and classroom chemistry simulator.">
+<meta name="description" content="Draw molecules, balance reactions and run classroom experiments in ChemLab Web or the open-source Windows desktop workbench.">
+<link rel="canonical" href="https://reachtoshine.github.io/ChemLab-OSS/">
+<meta property="og:title" content="ChemLab · Scientific workbench">
+<meta property="og:description" content="Explore molecular structures, reactions and introductory physics in the browser and on Windows.">
+<meta property="og:image" content="https://reachtoshine.github.io/ChemLab-OSS/workstation-03.png">
+<meta property="og:url" content="https://reachtoshine.github.io/ChemLab-OSS/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><img src="mark.svg" alt="">ChemLab</a><nav aria-label="Main"><a href="#desktop">Desktop</a><a href="#experiment">Experiment</a><a href="https://github.com/reachtoshine/ChemLab-OSS">Source</a></nav></header>
+<header><a class="brand" href="./"><img src="mark.svg" alt="">ChemLab</a><nav aria-label="Main"><a href="#desktop" data-ko="데스크톱">Desktop</a><a href="#experiment" data-ko="실험">Experiment</a><a href="https://github.com/reachtoshine/ChemLab-OSS" data-ko="소스 코드">Source</a><button id="site-language" type="button">한국어</button></nav></header>
 <main>
 <section class="intro">
-  <div><p class="eyebrow">Scientific workbench for Windows</p><h1>Chemistry you can inspect.</h1><p class="lead">Draw molecules, examine their structure, and compare classroom models. ChemLab keeps calculations, assumptions, and project inputs together.</p><div class="actions"><a class="primary" href="#experiment">Try the kinetics experiment</a><a href="https://github.com/reachtoshine/ChemLab-OSS/releases">Release notes ↗</a></div></div>
-  <figure id="desktop"><img src="workstation-03.png" width="3120" height="1760" alt="ChemLab workstation-03 molecule editor on Windows showing ethanol, the compact tool rails and the selected oxygen atom"><figcaption>Desktop molecule editor · workstation-03 on Windows</figcaption></figure>
+  <div><p class="eyebrow" data-ko="웹과 Windows 과학 작업 공간">Scientific workbench for web and Windows</p><h1 data-ko="화학을 직접 탐구하세요.">Chemistry you can inspect.</h1><p class="lead" data-ko="분자를 그리고 구조를 분석하며 반응식과 교육용 실험 모델을 비교하세요.">Draw molecules, examine their structure, and compare classroom models.</p><div class="actions"><a class="primary" id="launch" href="app/" data-ko="웹 앱 실행">Launch Web App</a><a href="#download" data-ko="ChemLab 다운로드">Download ChemLab</a></div></div>
+  <figure id="desktop"><img src="workstation-03.png" width="3120" height="1760" alt="ChemLab workstation-03 molecule editor on Windows showing ethanol, the compact tool rails and the selected oxygen atom"><figcaption data-ko="Windows 데스크톱 분자 편집기 · workstation-03">Desktop molecule editor · workstation-03 on Windows</figcaption></figure>
+</section>
+<section id="editions" class="information" aria-labelledby="editions-title">
+  <h2 id="editions-title" data-ko="ChemLab 에디션">Choose an edition</h2>
+  <div class="editions">
+    <article><h3 data-ko="웹판">Web Edition</h3><p data-ko="브라우저에서 분자를 그리거나 SMILES를 분석하고, 반응식 균형과 속도론을 계산하며 붕괴 모델과 3D 예제를 탐구합니다. Basic과 Pro를 모두 무료로 사용할 수 있습니다.">Draw molecules, analyze SMILES, balance equations, and explore kinetics, decay and 3D examples in your browser. Basic and Pro are free.</p><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/WEB_EDITION.md" data-ko="웹판 기능과 제약">Web features and limits</a><figure class="web-capture"><img src="web-editor.png" width="1440" height="900" loading="lazy" alt="Web Edition analyzing ethanol, with the selected oxygen and its properties"><figcaption data-ko="브라우저 분자 편집기와 RDKit 분석 결과">Browser molecule editor with RDKit analysis</figcaption></figure></article>
+    <article><h3 data-ko="Windows 데스크톱">Windows Desktop</h3><p data-ko="Windows x64에서 구조 최적화, 반응 검토, 평가 핵종 데이터, 입자 도감 및 전체 프로젝트 복원을 지원합니다.">Explore custom conformers, reaction workflows, evaluated nuclide data, the particle atlas and full project restoration on Windows x64.</p><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/USER_GUIDE.md" data-ko="데스크톱 사용자 안내">Desktop user guide</a></article>
+  </div>
 </section>
 <section id="experiment" aria-labelledby="experiment-title">
-  <div class="section-title"><p class="eyebrow">Browser experiment</p><h2 id="experiment-title">A first-order reaction</h2><p>Change the rate constant and observe how a closed system converts A into B. The total concentration stays constant.</p></div>
+  <div class="section-title"><p class="eyebrow" data-ko="브라우저 실험">Browser experiment</p><h2 id="experiment-title" data-ko="1차 반응">A first-order reaction</h2><p data-ko="속도 상수를 바꿔 닫힌 계에서 A가 B로 바뀌는 과정을 관찰하세요. 전체 농도는 일정합니다.">Change the rate constant and observe how a closed system converts A into B. The total concentration stays constant.</p></div>
   <div class="bench">
     <form aria-label="Experiment settings">
-      <label for="initial">Initial A concentration <output id="initial-value" for="initial"></output></label>
+      <label for="initial"><span data-ko="A의 초기 농도">Initial A concentration</span><output id="initial-value" for="initial"></output></label>
       <input id="initial" type="range" min="0.25" max="2" step="0.05" value="1">
-      <label for="rate">Rate constant <output id="rate-value" for="rate"></output></label>
+      <label for="rate"><span data-ko="속도 상수">Rate constant</span><output id="rate-value" for="rate"></output></label>
       <input id="rate" type="range" min="0.05" max="0.8" step="0.01" value="0.23">
-      <label for="time">Observation time <output id="time-value" for="time"></output></label>
+      <label for="time"><span data-ko="관찰 시간">Observation time</span><output id="time-value" for="time"></output></label>
       <input id="time" type="range" min="0" max="15" step="0.1" value="3">
-      <button type="reset">Reset experiment</button>
+      <button type="reset" data-ko="실험 초기화">Reset experiment</button>
     </form>
-    <div class="results"><div class="legend"><span class="a">A · Reactant</span><span class="b">B · Product</span></div>
+    <div class="results"><div class="legend"><span class="a" data-ko="A · 반응물">A · Reactant</span><span class="b" data-ko="B · 생성물">B · Product</span></div>
       <canvas id="chart" role="img" aria-label="Concentration curves for A and B over 15 seconds"></canvas>
-      <dl aria-live="polite"><div><dt>A at selected time</dt><dd id="a-result"></dd></div><div><dt>B at selected time</dt><dd id="b-result"></dd></div><div><dt>Half-life</dt><dd id="half-result"></dd></div></dl>
+      <dl aria-live="polite"><div><dt data-ko="선택 시점의 A">A at selected time</dt><dd id="a-result"></dd></div><div><dt data-ko="선택 시점의 B">B at selected time</dt><dd id="b-result"></dd></div><div><dt data-ko="반감기">Half-life</dt><dd id="half-result"></dd></div></dl>
     </div>
   </div>
-  <details><summary>Model assumptions</summary><p>A → B is irreversible and first order. The volume is fixed, B starts at zero, and k is constant. A(t) = A(0) exp(−kt) and B(t) = A(0) − A(t). This exercise runs locally with JavaScript and uses the same analytic teaching model as the desktop simulator.</p></details>
+  <details><summary data-ko="모델 가정">Model assumptions</summary><p data-ko="A → B는 비가역 1차 반응입니다. 부피와 k는 일정하고 B의 초기량은 0입니다. A(t) = A(0) exp(−kt), B(t) = A(0) − A(t)입니다.">A → B is irreversible and first order. The volume and k are fixed and B starts at zero. A(t) = A(0) exp(−kt) and B(t) = A(0) − A(t).</p></details>
+</section>
+<section id="download" class="information" aria-labelledby="download-title">
+  <h2 id="download-title" data-ko="ChemLab 다운로드">Download ChemLab</h2>
+  <p id="source-only"><span data-ko="현재 GitHub에서 검증된 소스 후보판을 받을 수 있습니다. Windows 설치판과 포터블 ZIP은 재배포 검토 후 게시됩니다.">Get the verified source candidate on GitHub. Windows installers and portable ZIPs will be listed here after the redistribution review.</span> <strong id="source-version"></strong></p>
+  <ul id="release-assets" hidden>
+    <li><a data-asset="installer" data-ko="Windows x64 설치판">Windows x64 installer</a><small></small><code></code></li>
+    <li><a data-asset="portable" data-ko="Windows x64 포터블 ZIP">Windows x64 portable ZIP</a><small></small><code></code></li>
+    <li><a data-asset="checksums">SHA256SUMS</a><small></small><code></code></li>
+  </ul>
+  <p class="release-links"><a href="https://github.com/reachtoshine/ChemLab-OSS/releases" data-ko="릴리스와 변경 사항">Releases and notes</a><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/BUILD.md" data-ko="시스템 요구 사항과 빌드">System requirements and build</a><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/USER_GUIDE.md" data-ko="설치 및 실행">Installation guide</a></p>
 </section>
 </main>
-<footer><span>ChemLab · GPL-3.0-only</span><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/USER_GUIDE.md">User guide ↗</a></footer>
+<footer><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/LICENSE">ChemLab · GPL-3.0-only</a><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/THIRD_PARTY_NOTICES.md" data-ko="외부 구성 요소">Third-party notices</a><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/CONTRIBUTING.md" data-ko="기여하기">Contribute</a><a href="https://github.com/reachtoshine/ChemLab-OSS/issues/new/choose" data-ko="버그 및 의견">Report a bug</a></footer>
 <script type="module" src="demo.mjs"></script>
+<script type="module" src="downloads.mjs"></script>
 </html>

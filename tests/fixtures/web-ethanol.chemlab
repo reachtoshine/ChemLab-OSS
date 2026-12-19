@@ -1,0 +1,78 @@
+{
+  "format": "ChemLab",
+  "schema_version": 2,
+  "min_reader_version": 2,
+  "metadata": {
+    "chemlab_version": "Web Preview",
+    "created_utc": "2026-12-19T00:00:00.000Z",
+    "modified_utc": "2026-12-19T00:00:00.000Z",
+    "rdkit_versions": [],
+    "units": {
+      "editor": "canvas",
+      "coordinates": "angstrom",
+      "energy": "kcal/mol",
+      "temperature": "K",
+      "angle": "degree"
+    }
+  },
+  "session": {
+    "graph": {
+      "atoms": [
+        {
+          "id": 1,
+          "element": "C",
+          "x": 0,
+          "y": 0,
+          "charge": 0
+        },
+        {
+          "id": 2,
+          "element": "C",
+          "x": 46.763999999999996,
+          "y": 27,
+          "charge": 0
+        },
+        {
+          "id": 3,
+          "element": "O",
+          "x": 93.5316,
+          "y": 0,
+          "charge": 0
+        }
+      ],
+      "bonds": [
+        {
+          "id": 1,
+          "from": 1,
+          "to": 2,
+          "order": 1,
+          "stereo": 0
+        },
+        {
+          "id": 2,
+          "from": 2,
+          "to": 3,
+          "order": 1,
+          "stereo": 0
+        }
+      ],
+      "next_atom_id": 4,
+      "next_bond_id": 3
+    },
+    "runs": [],
+    "reaction": {
+      "reactants": [],
+      "products": []
+    },
+    "workspace": {
+      "tab": 0,
+      "smiles": "CCO",
+      "aromatic": false,
+      "viewer_open": false,
+      "view": {},
+      "active_run": -1,
+      "active_conformer": -1,
+      "reference_conformer": -1
+    }
+  }
+}

@@ -78,7 +78,13 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install ruff==0.17.7
-      - run: ruff check --select F63,F7,F82 engines packaging tests tools
+      - run: ruff check --select F63,F7,F82 engines packaging tests tools website
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm audit --audit-level=high
+      - run: python -m pip install -r requirements.txt -c requirements-build.txt
+      - run: python engines/nuclear/prepare_nuclides.py
+      - run: node website/build.mjs build-website
+      - run: node --test website/*.test.mjs
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --config website/playwright.config.mjs

@@ -4,7 +4,7 @@ ChemLab is a Windows desktop workbench for learning chemistry and introductory n
 
 [![Source verification](https://github.com/reachtoshine/ChemLab-OSS/actions/workflows/verify.yml/badge.svg)](https://github.com/reachtoshine/ChemLab-OSS/actions/workflows/verify.yml)
 
-**Status:** Public source candidate `1.0.0-rc.2`. The app interface is primarily Korean. Windows packages are awaiting redistribution review. [Website and browser experiment](https://reachtoshine.github.io/ChemLab-OSS/)
+**Status:** Public source candidate `1.0.0-rc.2`. Windows packages are awaiting redistribution review. The Web Edition preview is free in Basic and Pro. [Launch Web App](https://reachtoshine.github.io/ChemLab-OSS/app/) · [Official website](https://reachtoshine.github.io/ChemLab-OSS/) · [Web guide and feature comparison](docs/WEB_EDITION.md)
 
 ![ChemLab workstation-03 on Windows with ethanol and its oxygen atom selected](website/workstation-03.png)
 

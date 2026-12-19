@@ -1,5 +1,17 @@
 # Third-party notices
 
+The Web Edition distributes the official RDKit MinimalLib JavaScript and WebAssembly package
+`@rdkit/rdkit@2026.9.1` under BSD-3-Clause. The published site includes the
+[upstream notice](website/licenses/rdkit.txt). See the [matching source](https://github.com/rdkit/rdkit/tree/Release_2026_09_1/Code/MinimalLib).
+Browser analysis runs locally. PubChem receives explicit public database queries only.
+
+**Web particle data.** Selected evaluated values from S. Navas et al.
+(Particle Data Group), *Phys. Rev. D* 110, 030001 (2024), 2025 update.
+ChemLab parses the linked mass and width table, selects entries, converts
+units in presentation, and adds calculated lifetimes, particle annotations,
+and original example diagrams. The evaluated values retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Download and license](https://pdg.lbl.gov/2025/html/computer_read.html)
+
 For each Windows candidate, the `licenses/` directory contains upstream notices and their hashes, a PE import inventory, source fingerprints and a file-level CycloneDX inventory. Review the precise shipped runtime and embedded components against their terms. Development dependencies have their own terms.
 
 | Component | License and distribution considerations |

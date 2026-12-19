@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draw molecules, analyze SMILES with RDKit, and run chemistry and physics experiments in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://pubchem.ncbi.nlm.nih.gov; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ChemLab Web · Scientific workbench</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="workbench.css">
+</head>
+<body>
+  <a class="skip" href="#workspace" data-ko="작업 공간으로 건너뛰기">Skip to workspace</a>
+  <header class="bar">
+    <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ChemLab <small>Web</small></a>
+    <button id="search" type="button" data-ko="검색">Search</button>
+    <div class="spacer"></div>
+    <div class="modes" role="group" aria-label="Mode" data-ko-label="모드">
+      <button id="basic" type="button" aria-pressed="true">Basic</button><button id="pro" type="button" aria-pressed="false">Pro</button>
+    </div>
+    <button id="theme" type="button" data-ko="테마">Theme</button>
+    <button id="language" type="button">한국어</button>
+    <button id="help" type="button" data-ko="도움말">Help</button>
+  </header>
+  <div class="shell">
+    <nav class="rail" aria-label="Workspaces" data-ko-label="작업 공간">
+      <button type="button" data-page="molecule" aria-current="page" title="Molecule" data-ko-label="분자" aria-label="Molecule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 8v8l-8 5-8-5V8Z M4 8l8 5 8-5 M12 13v8"/></svg></button>
+      <button type="button" data-page="reaction" title="Reaction" data-ko-label="반응" aria-label="Reaction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4m4 4-4 4M20 16H5l4-4m-4 4 4 4"/></svg></button>
+      <button type="button" data-page="physics" title="Physics" data-ko-label="물리" aria-label="Physics"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg></button>
+      <button type="button" data-page="particles" title="Particles" data-ko-label="입자" aria-label="Particles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l18 16m0-16L3 20"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
+      <button type="button" data-page="geometry" title="3D examples" data-ko-label="3D 예제" aria-label="3D examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 5-12 13 5-5 10Zm5-12 8 15m5-10L3 17"/></svg></button>
+      <button type="button" data-page="library" title="Compound library" data-ko-label="화합물 자료실" aria-label="Compound library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4Zm0 5h16m-11 4h6M7 5V3m10 2V3"/></svg></button>
+    </nav>
+    <main id="workspace" tabindex="-1">
+      <section id="molecule" class="pane molecule" aria-labelledby="molecule-title">
+        <form id="smiles-form" class="panelbar">
+          <h1 id="molecule-title" data-ko="분자 편집기">Molecule editor</h1>
+          <label class="inline" for="smiles">SMILES</label>
+          <input id="smiles" maxlength="1024" spellcheck="false" value="CCO" placeholder="CCO">
+          <button class="primary" data-ko="가져오기">Import</button>
+          <button type="button" id="new" data-ko="새로 만들기">New</button>
+          <button type="button" id="open" data-ko="열기">Open</button>
+          <button type="button" id="save" data-ko="저장">Save</button>
+          <input type="file" id="file" accept=".chemlab,.mol,application/json" hidden>
+        </form>
+        <div class="editor">
+          <div class="tools" aria-label="Drawing tools" data-ko-label="그리기 도구" role="group">
+            <button type="button" data-tool="select" aria-pressed="true" title="Select or move (V)" aria-label="Select or move (V)" data-ko-label="선택 또는 이동 (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 6Z"/></svg></button>
+            <button type="button" data-tool="atom" aria-pressed="false" title="Add atom (A)" aria-label="Add atom (A)" data-ko-label="원자 추가 (A)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M9 12h6m-3-3v6"/></svg></button>
+            <button type="button" data-tool="bond" aria-pressed="false" title="Connect atoms (B)" aria-label="Connect atoms (B)" data-ko-label="원자 결합 (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M4 14l6 6M14 4l6 6"/></svg></button>
+            <button type="button" data-tool="erase" aria-pressed="false" title="Erase (E)" aria-label="Erase (E)" data-ko-label="지우기 (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-9 6 6-9 9Zm3-3 6 6m-3 3h11"/></svg></button>
+            <button type="button" data-tool="pan" aria-pressed="false" title="Pan (H)" aria-label="Pan (H)" data-ko-label="화면 이동 (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></button>
+          </div>
+          <div class="document">
+            <div class="panelbar drawing-controls">
+              <label class="inline"><span data-ko="원소">Element</span><select id="element"></select></label>
+              <label class="inline"><span data-ko="결합">Bond</span><select id="bond" aria-label="Bond" data-ko-label="결합"><option value="1" data-ko="단일">Single</option><option value="2" data-ko="이중">Double</option><option value="3" data-ko="삼중">Triple</option><option value="w" data-ko="쐐기">Wedge</option><option value="h" data-ko="점선 쐐기">Hash</option></select></label>
+              <button type="button" id="undo" data-ko="실행 취소">Undo</button>
+              <button type="button" id="redo" data-ko="다시 실행">Redo</button>
+              <button type="button" id="cleanup" data-ko="구조 정리">Clean up</button>
+            </div>
+            <svg id="drawing" viewBox="-280 -190 560 380" tabindex="0" role="group" aria-label="Molecular drawing canvas" data-ko-label="분자 그리기 영역"></svg>
+            <div class="panelbar viewport-controls">
+              <button type="button" id="zoom-out" aria-label="Zoom out" data-ko-label="축소">−</button>
+              <button type="button" id="fit" data-ko="맞춤">Fit</button>
+              <button type="button" id="zoom-in" aria-label="Zoom in" data-ko-label="확대">+</button>
+              <button type="button" id="mol-export" data-pro data-ko="Molfile 내보내기">Export Molfile</button>
+            </div>
+          </div>
+          <aside class="inspector">
+            <h2 data-ko="분자 속성">Molecular properties</h2>
+            <button type="button" class="primary" id="analyze" data-ko="분석">Analyze</button>
+            <dl>
+              <dt data-ko="분자식">Formula</dt><dd id="formula">—</dd>
+              <dt data-ko="평균 몰 질량">Average molar mass</dt><dd id="mass">—</dd>
+              <dt data-ko="표준 SMILES">Canonical SMILES</dt><dd id="canonical">—</dd>
+              <dt data-ko="작용기">Functional groups</dt><dd id="groups">—</dd>
+              <dt data-pro data-ko="정확 질량">Exact mass</dt><dd id="exact" data-pro>—</dd>
+              <dt data-pro>TPSA</dt><dd id="tpsa" data-pro>—</dd>
+              <dt data-pro>logP</dt><dd id="logp" data-pro>—</dd>
+            </dl>
+            <fieldset id="atom-inspector" hidden>
+              <legend data-ko="선택한 원자">Selected atom</legend>
+              <label><span data-ko="형식 전하">Formal charge</span><input id="charge" type="number" min="-4" max="4" step="1"></label>
+              <label><span data-ko="동위원소 질량수">Isotope mass number</span><input id="isotope" type="number" min="0" max="999" step="1"></label>
+            </fieldset>
+            <p id="engine" class="muted">RDKit</p>
+            <div id="analysis-only" hidden aria-live="polite">
+              <h2 data-ko="가져오지 않은 구조의 분석">Analysis of the unimported structure</h2>
+              <p id="analysis-only-values"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="reaction" class="pane" aria-labelledby="reaction-title" hidden>
+        <div class="panelbar"><h1 id="reaction-title" data-ko="반응과 속도론">Reactions and kinetics</h1></div>
+        <div class="worksurface">
+          <article>
+            <h2 data-ko="반응식 균형">Balance an equation</h2>
+            <form id="equation-form" class="fields">
+              <label><span data-ko="반응물 (쉼표로 구분)">Reactants (comma separated)</span><input id="reactants" value="H2, O2" maxlength="1024" required></label>
+              <label><span data-ko="생성물 (쉼표로 구분)">Products (comma separated)</span><input id="products" value="H2O" maxlength="1024" required></label>
+              <label><span data-ko="반응물의 초기량 (mol, 선택 사항)">Initial amounts (mol, optional)</span><input id="amounts" value="3, 1" maxlength="250"></label>
+              <button class="primary" data-ko="계산">Calculate</button>
+            </form>
+            <output id="equation-result" class="equation-output" aria-live="polite"></output>
+            <p class="muted" data-ko="원자와 전하를 보존하는 유일한 양의 정수 해를 찾습니다. 이론 수율은 완전 반응을 가정합니다.">Finds a unique positive integer solution conserving atoms and charge. Theoretical yield assumes complete reaction.</p>
+          </article>
+          <article>
+            <h2 data-ko="1차 반응">First-order kinetics</h2>
+            <form id="kinetic-form" class="fields compact">
+              <label>A₀ (mol/L)<input id="a0" type="number" min="0" step="any" value="1" required></label>
+              <label>B₀ (mol/L)<input id="b0" type="number" min="0" step="any" value="0" required></label>
+              <label><span>k<sub>f</sub> (s⁻¹)</span><input id="forward" type="number" min="0" step="any" value="0.23" required></label>
+              <label><span>k<sub>r</sub> (s⁻¹)</span><input id="reverse" type="number" min="0" step="any" value="0" required></label>
+              <label><span data-ko="기간 (s)">Duration (s)</span><input id="duration" type="number" min="0.000000000001" step="any" value="15" required></label>
+              <button class="primary" data-ko="계산">Calculate</button>
+            </form>
+            <svg class="plot" id="kinetic-plot" viewBox="0 0 500 208" role="img" aria-label="A and B concentration over time" data-ko-label="시간에 따른 A와 B의 농도"></svg>
+            <p class="legend"><span>A (mol/L)</span><span>B (mol/L)</span></p>
+            <output id="kinetic-result" aria-live="polite"></output>
+            <p class="muted" data-ko="일정한 부피의 닫힌 계. 역반응 속도가 0이면 비가역 반응입니다.">Closed system with constant volume. A zero reverse rate gives an irreversible reaction.</p>
+          </article>
+        </div>
+      </section>
+      <section id="physics" class="pane" aria-labelledby="physics-title" hidden>
+        <div class="panelbar"><h1 id="physics-title" data-ko="원소와 붕괴">Elements and decay</h1></div>
+        <div class="worksurface">
+          <article>
+            <h2 data-ko="원소 목록">Element reference</h2>
+            <label class="fields"><span data-ko="원소 찾기">Find an element</span><input id="element-search" type="search" maxlength="60"></label>
+            <ul id="elements" class="catalog"></ul>
+            <h2 data-ko="핵종 자료">Nuclide reference</h2>
+            <p class="muted"><a href="https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt" target="_blank" rel="noopener" data-ko="IAEA에서 NUBASE2020 열기">Open NUBASE2020 at IAEA</a>. <span data-ko="새 탭에서 원본을 저장하고 아래에서 선택하세요. 파일은 브라우저에서만 읽습니다.">Save the original from the new tab and choose it below. The file stays in your browser.</span></p>
+            <div class="fields">
+              <label><span data-ko="NUBASE2020 원본">Original NUBASE2020 file</span><input id="nuclide-file" type="file" accept=".txt,.mas20,text/plain"></label>
+              <output id="nuclide-status" aria-live="polite"></output>
+              <label><span data-ko="핵종 또는 원소 찾기">Find a nuclide or element</span><input id="nuclide-search" type="search" value="C-14" maxlength="50" disabled></label>
+              <label><span data-ko="핵종">Nuclide</span><select id="nuclide-result" disabled></select></label>
+              <svg id="nuclide-chart" class="plot" viewBox="0 0 500 208" role="img" aria-label="Nuclide chart for the selected element and its neighbors" data-ko-label="선택한 원소와 이웃 원소의 핵종도"></svg>
+              <dl id="nuclide-properties"></dl>
+              <button type="button" id="nuclide-decay" data-ko="반감기를 붕괴 모델에 사용" disabled>Use half-life in decay model</button>
+            </div>
+          </article>
+          <article>
+            <h2 data-ko="단일 핵종 붕괴 모델">Single-nuclide decay model</h2>
+            <form id="decay-form" class="fields compact">
+              <label><span data-ko="초기 핵 수">Initial nuclei</span><input id="n0" type="number" min="0" step="any" value="1000" required></label>
+              <label><span data-ko="반감기 (s)">Half-life (s)</span><input id="half" type="number" min="1e-100" step="any" value="10" required></label>
+              <label><span data-ko="기간 (s)">Duration (s)</span><input id="decay-duration" type="number" min="1e-100" step="any" value="40" required></label>
+              <button class="primary" data-ko="계산">Calculate</button>
+            </form>
+            <svg class="plot" id="decay-plot" viewBox="0 0 500 208" role="img" aria-label="Expected remaining and decayed nuclei over time" data-ko-label="시간에 따른 잔존 및 붕괴 핵의 기댓값"></svg>
+            <p class="legend"><span data-ko="잔존 핵">Remaining nuclei</span><span data-ko="붕괴한 핵">Decayed nuclei</span></p>
+            <output id="decay-result" aria-live="polite"></output>
+            <p class="muted" data-ko="입력한 반감기로 기댓값을 계산하는 교육용 모델입니다. 핵종 자료를 사용하려면 원본 파일을 선택하세요.">Teaching model for expected values from a supplied half-life. Load the original file to use evaluated nuclide data.</p>
+          </article>
+        </div>
+      </section>
+      <section id="particles" class="pane" aria-labelledby="particle-title" hidden>
+        <div class="panelbar"><h1 id="particle-title" data-ko="입자 도감">Particle atlas</h1></div>
+        <div class="worksurface">
+          <article>
+            <h2 data-ko="표준 모형과 복합 입자">Standard Model and composite particles</h2>
+            <label class="fields"><span data-ko="입자">Particle</span><select id="particle"></select></label>
+            <button type="button" id="antiparticle" data-ko="반입자 표시">Show antiparticle</button>
+            <dl id="particle-properties"></dl>
+            <a href="https://pdg.lbl.gov/2025/html/computer_read.html">S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024) and 2025 update</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            <p class="muted" data-ko="원본 표의 일부 평가값을 선택해 표시하고 ChemLab의 입자 설명과 그림을 추가했습니다.">Selected evaluated table values with ChemLab annotations and diagrams.</p>
+          </article>
+          <article>
+            <h2 data-ko="교육용 파인만 그림">Educational Feynman diagrams</h2>
+            <label class="fields"><span data-ko="과정">Process</span><select id="particle-process"></select></label>
+            <svg id="particle-diagram" class="plot" viewBox="0 0 500 260" role="img" aria-label="Selected Feynman diagram" data-ko-label="선택한 파인만 그림"></svg>
+            <output id="particle-balance" aria-live="polite"></output>
+            <p class="muted" data-ko="정해진 교육용 그림의 보존량을 보여줍니다. 실제 산란 진폭과 확률은 계산하지 않습니다.">Shows conservation for teaching examples. Scattering amplitudes and probabilities are outside this model.</p>
+          </article>
+        </div>
+      </section>
+      <section id="geometry" class="pane" aria-labelledby="geometry-title" hidden>
+        <div class="panelbar"><h1 id="geometry-title" data-ko="3D 구조 예제">3D conformer examples</h1></div>
+        <div class="worksurface">
+          <article>
+            <h2 data-ko="분자 구조">Molecular geometry</h2>
+            <div class="panelbar" id="geometry-controls">
+              <label class="inline"><span data-ko="분자">Molecule</span><select id="geometry-example"></select></label>
+              <label class="inline"><span data-ko="형태">Conformer</span><select id="geometry-member"></select></label>
+            </div>
+            <svg id="geometry-view" viewBox="0 0 500 340" tabindex="0" role="group" aria-label="Conformer viewer. Drag or use arrows to rotate." data-ko-label="형태 뷰어. 끌거나 방향키로 회전합니다."></svg>
+          </article>
+          <article>
+            <h2 data-ko="측정과 에너지">Measurements and energy</h2>
+            <p class="muted" data-ko="원자를 2~4개 선택하면 거리, 각도 또는 이면각을 표시합니다.">Select 2–4 atoms to measure distance, angle or dihedral.</p>
+            <p id="measurement" aria-live="polite">—</p>
+            <p id="energy"></p>
+            <p id="geometry-source" class="muted"></p>
+            <p class="muted" data-ko="데스크톱 RDKit으로 생성한 예제입니다. 임의 분자의 3D 최적화는 데스크톱에서 할 수 있습니다.">Examples generated by desktop RDKit. Use the desktop edition to optimize custom structures.</p>
+          </article>
+        </div>
+      </section>
+      <section id="library" class="pane" aria-labelledby="library-title" hidden>
+        <div class="panelbar"><h1 id="library-title" data-ko="화합물 자료실">Compound library</h1></div>
+        <div class="worksurface">
+          <article>
+            <h2 data-ko="오프라인 자료">Local catalog</h2>
+            <label class="fields"><span data-ko="이름·SMILES·CID로 검색">Search name, SMILES or CID</span><input id="compound-search" type="search" maxlength="100"></label>
+            <ul id="compounds" class="catalog"></ul>
+          </article>
+          <article>
+            <h2>PubChem</h2>
+            <form id="pubchem" class="fields">
+              <label><span data-ko="정확한 이름 또는 CID">Exact name or CID</span><input id="compound-query" maxlength="100" required></label>
+              <button class="primary" data-ko="PubChem 검색">Search PubChem</button>
+            </form>
+            <p class="muted" data-ko="이름 또는 CID만 PubChem에 전송됩니다.">Only your query is sent to PubChem.</p>
+            <div id="pubchem-result" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="status"><span id="status" role="status"></span><a href="../licenses/rdkit.txt" data-ko="RDKit 라이선스">RDKit license</a><a href="https://github.com/reachtoshine/ChemLab-OSS/blob/main/docs/WEB_EDITION.md" data-ko="웹판 안내">Web guide</a></footer>
+  <dialog id="tour"><form method="dialog" class="fields">
+    <h2 data-ko="ChemLab 시작하기">Getting started</h2>
+    <ol>
+      <li data-ko="분자 편집기에서 CCO를 가져오거나 원자 도구로 직접 그립니다.">Import CCO in the molecule editor, or draw it with the atom tool.</li>
+      <li data-ko="분석을 눌러 분자식과 몰 질량을 계산합니다.">Analyze to calculate formula and molar mass.</li>
+      <li data-ko="반응, 핵 붕괴, 3D 예제를 다른 작업 공간에서 열 수 있습니다.">Use the workspace rail for reactions, decay and 3D examples.</li>
+      <li data-ko="Pro에서는 상세 속성과 Molfile 내보내기를 사용할 수 있습니다. 두 모드 모두 무료입니다.">Pro exposes extra descriptors and Molfile export. Both modes are free.</li>
+    </ol>
+    <button class="primary" data-ko="닫기">Close</button>
+  </form></dialog>
+  <dialog id="global"><form method="dialog" class="fields">
+    <label><span data-ko="작업 공간 또는 화합물 검색">Find a workspace or compound</span><input id="global-query" type="search" maxlength="100"></label>
+    <ul id="global-results" class="catalog"></ul>
+    <button data-ko="닫기">Close</button>
+  </form></dialog>
+  <script type="module" src="workbench.mjs"></script>
+</body>
+</html>

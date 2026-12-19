@@ -74,6 +74,25 @@ private slots:
         QCOMPARE(store.metadata(),meta);
         QCOMPARE(bytesAt(good),original);
     }
+
+    void opensWebMoleculeProject()
+    {
+        const auto path = QFINDTESTDATA("fixtures/web-ethanol.chemlab");
+        QVERIFY(!path.isEmpty());
+        const auto target = QUrl::fromLocalFile(dir.filePath(QStringLiteral("웹 에탄올.chemlab")));
+        QVERIFY(QFile::copy(path, target.toLocalFile()));
+        ProjectStore store;
+        QSignalSpy loaded(&store, &ProjectStore::loaded);
+        store.open(target);
+        QTRY_COMPARE(loaded.size(), 1);
+        const auto graph = loaded.first().first().toMap()["graph"].toMap();
+        MoleculeEditorModel editor;
+        QVERIFY(editor.restoreProjectGraph(graph));
+        QCOMPARE(editor.projectGraph(), graph);
+        QCOMPARE(graph["atoms"].toList().size(), 3);
+        QCOMPARE(graph["bonds"].toList().size(), 2);
+        QCOMPARE(graph["atoms"].toList().last().toMap()["element"].toString(), QStringLiteral("O"));
+    }
     void renamedProjectKeepsContentsAndCanBeForgotten()
     {
         ProjectStore store;

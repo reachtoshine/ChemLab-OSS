@@ -2,7 +2,9 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['website/**', '.github/workflows/pages.yml']
+    paths: ['website/**', 'engines/**', 'package-lock.json', 'requirements.txt', 'requirements-build.txt', '.github/workflows/pages.yml']
+  release:
+    types: [published, edited, deleted]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,12 +23,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: node --test website/model.test.mjs
+          ref: ${{ github.event_name == 'push' && github.sha || github.event.repository.default_branch }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: npm ci --ignore-scripts
+      - run: python -m pip install -r requirements.txt -c requirements-build.txt
+      - run: python engines/nuclear/prepare_nuclides.py
+      - run: node website/build.mjs build-website
+      - run: node --test website/*.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config website/playwright.config.mjs --project chromium
       - run: |
-          mkdir -p site
-          cp website/index.html website/style.css website/model.mjs website/demo.mjs website/mark.svg website/workstation-03.png site/
+          set -o pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]' | jq -s . > "$RUNNER_TEMP/releases.json"
+          node website/release-metadata.mjs "$RUNNER_TEMP/releases.json" build-website/release.json
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
-          path: site
+          path: build-website
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
         id: deploy
