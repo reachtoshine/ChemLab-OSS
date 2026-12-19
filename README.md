@@ -6,7 +6,7 @@ ChemLab is a Windows desktop workbench for learning chemistry and introductory n
 
 **Status:** Public source candidate `1.0.0-rc.2`. The app interface is primarily Korean. Windows packages are awaiting redistribution review. [Website and browser experiment](https://reachtoshine.github.io/ChemLab-OSS/)
 
-![ChemLab running on Windows, showing caffeine in the molecule editor and a selected carbon atom](docs/ui-redesign/screenshots/editor-inspect-atom.jpg)
+![ChemLab workstation-03 on Windows with ethanol and its oxygen atom selected](website/workstation-03.png)
 
 ## What you can do
 
