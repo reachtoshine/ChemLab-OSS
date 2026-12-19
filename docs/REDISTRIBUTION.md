@@ -12,3 +12,7 @@ Original ChemLab software, artwork and teaching material are licensed under GPL-
 The prior internal build used Qt 6.12.0. Its official [source archive](https://download.qt.io/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz) has upstream SHA-256 `98ff4f44bac6ec3e1e62ee2a4316ae0e3d15badb015d753cc0268a20db52f165`. A public package must be built from the public tag with reviewed data, applicable patched runtimes and verified Corresponding Source. Existing private artifacts carry a different source fingerprint.
 
 The r15 regression fixture retains the legacy schema and removes captured evaluated data. The r14 regression fixture retains structure, descriptors and project state. Local checks should cover source preparation, both fixture round trips, real GUI and worker launch on the public candidate, installer and uninstaller behavior, and both SHA-256 files.
+
+## Runtime security review
+
+The internal build uses CPython 3.11.9. Later source-only releases contain security fixes, including the certificate policy and Expat changes in 3.11.18. The current Qt 6.12 release directory also lists patches for qtbase and qtdeclarative, both shipped modules. Select and verify patched runtimes before distributing Windows binaries. Python wheel auditing does not assess these embedded native components. [Python security release](https://www.python.org/downloads/release/python-31118/) · [Qt 6.12 patch directory](https://download.qt.io/official_releases/qt/6.12/)
