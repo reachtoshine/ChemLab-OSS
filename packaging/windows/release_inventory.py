@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
+VERSION = (ROOT / "CHEMLAB_VERSION.txt").read_text(encoding="ascii").strip()
 
 
 def digest(path):
@@ -23,7 +23,7 @@ def dump(path, value):
 
 def source_manifest(root):
     paths = {p for p in root.iterdir() if p.name in
-             {"CMakeLists.txt", "VERSION", "requirements.txt", "requirements-build.txt", "THIRD_PARTY_NOTICES.md", "LICENSE"}}
+             {"CMakeLists.txt", "CHEMLAB_VERSION.txt", "requirements.txt", "requirements-build.txt", "THIRD_PARTY_NOTICES.md", "LICENSE"}}
     paths.update(root / rel for rel in ("docs/physics-data.md", "docs/publication.md", f"docs/release-{VERSION}.md",
                                       "docs/licenses/GPL-3.0.txt") if (root / rel).is_file())
     for folder in ("app", "ui", "engines", "packaging", "assets", "resources", "tests"):
