@@ -10,6 +10,7 @@ import sys
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+from release_inventory import VERSION
 
 
 def is_notice(path):
@@ -107,7 +108,7 @@ def collect(destination, qt_prefix, qt_sources, qt_version):
     root = Path(__file__).resolve().parents[2]
     for relative in ("THIRD_PARTY_NOTICES.md", "docs/physics-data.md"):
         copy_notice(root / relative, destination, Path("science") / Path(relative).name, records, root)
-    for relative in ("LICENSE", "docs/licenses/GPL-3.0.txt", "docs/publication.md", "docs/release-1.0.0-rc.2.md"):
+    for relative in ("LICENSE", "docs/licenses/GPL-3.0.txt", "docs/publication.md", f"docs/release-{VERSION}.md"):
         copy_notice(root / relative, destination, Path("ChemLab") / Path(relative).name, records, root)
     scientific_data = [{"edition": edition, "input_sha256": digest} for edition, digest in (
         ("NUBASE2020", "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859"),

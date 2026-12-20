@@ -32,12 +32,16 @@ else:
     from engines.chemistry.simulator import simulate
 
 
-def physics(data):
+def configure_engine_imports():
     # Source scripts run with engines/chemistry as their import directory.
     if not __package__ and not getattr(sys, "frozen", False):
         root = str(Path(__file__).resolve().parents[2])
         if root not in sys.path:
             sys.path.insert(0, root)
+
+
+def physics(data):
+    configure_engine_imports()
     name = data.get("operation")
     if isinstance(name, str):
         if name.startswith("nuclide"):
@@ -610,6 +614,18 @@ def process_line(line: str, progress=None) -> dict[str, Any] | None:
 
 def main() -> None:
     configure_protocol_streams()
+    if len(sys.argv) > 1 and sys.argv[1] == "--install-nubase":
+        configure_engine_imports()
+        from engines.nuclear.prepare_nuclides import install_table
+
+        if len(sys.argv) > 3:
+            raise SystemExit("Usage: ChemLabWorker.exe --install-nubase [NUBASE2020 file]")
+        try:
+            print(install_table(*sys.argv[2:]))
+        except (OSError, RuntimeError, ValueError) as error:
+            print(error, file=sys.stderr)
+            raise SystemExit(1) from None
+        return
     def emit(payload):
         print(json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":")), flush=True)
     for line in sys.stdin:

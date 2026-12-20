@@ -19,7 +19,7 @@ int main(int argc, char *argv[])
     QGuiApplication application(argc, argv);
     application.setOrganizationName("ChemLab");
     application.setApplicationName("ChemLab");
-    application.setApplicationVersion("1.0.0-rc.2");
+    application.setApplicationVersion(QStringLiteral(CHEMLAB_RELEASE_VERSION));
     application.setWindowIcon(QIcon(QStringLiteral(":/qt/qml/ChemLab/ui/ChemLabMark.svg")));
     LearningLauncher learningLauncher;
     ProjectStore projectStore;

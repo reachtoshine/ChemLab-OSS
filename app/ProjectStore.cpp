@@ -634,7 +634,7 @@ Outcome process(const QString &path, bool saving, const QVariantMap &snapshot, c
     if (!out.error.isEmpty()) return out;
     if (saving) {
         const auto now=QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs);
-        QJsonObject meta{{"chemlab_version","1.0.0-rc.2"},{"created_utc",previous.value("created_utc",now).toString()},
+        QJsonObject meta{{"chemlab_version",QStringLiteral(CHEMLAB_RELEASE_VERSION)},{"created_utc",previous.value("created_utc",now).toString()},
                          {"modified_utc",now},{"rdkit_versions",QJsonArray::fromStringList(versions)},{"units",units()}};
         root.insert("metadata",meta);
         const auto bytes=QJsonDocument(root).toJson(QJsonDocument::Compact);

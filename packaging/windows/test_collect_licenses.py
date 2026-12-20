@@ -81,7 +81,7 @@ def test_manifest_identifies_all_origins_without_build_paths(tmp_path, monkeypat
         "ChemLab/LICENSE": "LICENSE",
         "ChemLab/GPL-3.0.txt": "docs/licenses/GPL-3.0.txt",
         "ChemLab/publication.md": "docs/publication.md",
-        "ChemLab/release-1.0.0-rc.2.md": "docs/release-1.0.0-rc.2.md",
+        f"ChemLab/release-{collector.VERSION}.md": f"docs/release-{collector.VERSION}.md",
         "Qt/sbom/qtbase-1.spdx.json": "sbom/qtbase-1.spdx.json",
         "Qt/sources/qtbase/LICENSES/GPL.txt": "qtbase/LICENSES/GPL.txt",
     }

@@ -1,13 +1,13 @@
 """Offline evaluated nuclear states from NUBASE2020. See docs/nuclides.md."""
 from functools import lru_cache
-import hashlib
 import math
 from pathlib import Path
 import re
+import sys
 
 from .constants import ELECTRON_U, JULIAN_YEAR_S, NEUTRON_U, PROTON_U, RADIUS_FM, U_KG, U_MEV
 from .elements import ELEMENTS
-from .prepare_nuclides import DIGEST
+from .prepare_nuclides import installed_table, read_verified_table
 
 VERSION = "NUBASE2020"
 PROVENANCE = "F.G. Kondev et al., Chinese Physics C 45, 030001 (2021), doi:10.1088/1674-1137/abddae · CC BY 3.0"
@@ -66,11 +66,10 @@ def parse(line):
 @lru_cache(maxsize=1)
 def catalog():
     try:
-        raw = Path(__file__).with_name("nubase2020.txt").read_bytes()
+        path = installed_table() if getattr(sys, "frozen", False) else Path(__file__).with_name("nubase2020.txt")
+        raw = read_verified_table(path)
     except OSError as exc:
-        raise ValueError("NUBASE2020 자료 파일을 읽을 수 없습니다.") from exc
-    if hashlib.sha256(raw).hexdigest() != DIGEST:
-        raise ValueError("핵종 자료의 SHA-256 검증에 실패했습니다.")
+        raise ValueError("NUBASE2020 자료를 읽을 수 없습니다. Windows에서는 프로그램 폴더의 worker\\ChemLabWorker.exe --install-nubase 명령으로 자료를 설치하세요.") from exc
     records = {}
     for line in raw.decode("utf-8").splitlines():
         if line.startswith("#"):

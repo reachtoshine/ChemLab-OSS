@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(ChemLab VERSION 1.0.0 LANGUAGES CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" CHEMLAB_RELEASE_VERSION LIMIT_COUNT 1)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
+if(NOT CHEMLAB_RELEASE_VERSION MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+)(-rc\\.[0-9]+)?$")
+    message(FATAL_ERROR "Invalid ChemLab release version: ${CHEMLAB_RELEASE_VERSION}")
+endif()
+project(ChemLab VERSION ${CMAKE_MATCH_1} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,6 +27,7 @@ add_library(ChemLabCore STATIC
     app/GeometryMeasurements.cpp app/GeometryMeasurements.h
 )
 target_include_directories(ChemLabCore PUBLIC app)
+target_compile_definitions(ChemLabCore PUBLIC CHEMLAB_RELEASE_VERSION="${CHEMLAB_RELEASE_VERSION}")
 target_link_libraries(ChemLabCore PUBLIC Qt6::Core)
 
 file(GLOB_RECURSE physics_files CONFIGURE_DEPENDS RELATIVE "${CMAKE_SOURCE_DIR}"

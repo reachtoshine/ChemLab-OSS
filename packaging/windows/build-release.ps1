@@ -87,7 +87,7 @@ try {
     & $windeployqt --release --qmldir (Join-Path $projectRoot 'ui') --no-compiler-runtime --no-ffmpeg --dir $outputPath (Join-Path $outputPath 'ChemLab.exe')
     if ($LASTEXITCODE -ne 0) { throw 'windeployqt failed.' }
 
-    & $python -m PyInstaller --onedir --console --exclude-module tkinter --paths $projectRoot --add-data "$(Join-Path $projectRoot 'engines/nuclear/nubase2020.txt');engines/nuclear" --name ChemLabWorker --distpath $pyDist --workpath $pyWork --specpath $pySpec (Join-Path $projectRoot 'engines\chemistry\worker.py')
+    & $python -m PyInstaller --onedir --console --exclude-module tkinter --paths $projectRoot --name ChemLabWorker --distpath $pyDist --workpath $pyWork --specpath $pySpec (Join-Path $projectRoot 'engines\chemistry\worker.py')
     if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed.' }
     $workerFolder = Join-Path $pyDist 'ChemLabWorker'
     Copy-Item -LiteralPath $workerFolder -Destination (Join-Path $outputPath 'worker') -Recurse
@@ -98,13 +98,16 @@ try {
     & $python (Join-Path $PSScriptRoot 'audit_payload.py') $outputPath --qt-prefix $QtPrefix
     if ($LASTEXITCODE -ne 0) { throw 'Payload inventory failed.' }
 
-    foreach ($requiredFile in @('ChemLab.exe', 'Qt6Core.dll', 'Qt6Quick.dll', 'platforms\qwindows.dll', 'worker\ChemLabWorker.exe', 'worker\_internal\python311.dll')) {
+    $pythonAbi = & $python -c 'import sys; print(str(sys.version_info.major) + str(sys.version_info.minor))'
+    if ($LASTEXITCODE -ne 0 -or $pythonAbi -notmatch '^\d{2,3}$') { throw 'Could not identify the Windows Python ABI.' }
+    foreach ($requiredFile in @('ChemLab.exe', 'Qt6Core.dll', 'Qt6Quick.dll', 'platforms\qwindows.dll', 'worker\ChemLabWorker.exe', "worker\_internal\python$pythonAbi.dll")) {
         $filePath = Join-Path $outputPath $requiredFile
         if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) {
             throw "Package is incomplete, missing $requiredFile"
         }
     }
     $files = Get-ChildItem -LiteralPath $outputPath -File -Recurse
+    if ($files.Name -contains 'nubase2020.txt') { throw 'The package must not contain the NUBASE table.' }
     $bytes = ($files | Measure-Object -Property Length -Sum).Sum
     $rdkitVersion = & $python -c 'import rdkit; print(rdkit.__version__)'
     $compilerRecord = Get-ChildItem -Path "$cmakeBuild/CMakeFiles/*/CMakeCXXCompiler.cmake" |

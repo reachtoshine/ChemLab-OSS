@@ -27,6 +27,7 @@ def main():
     # The candidate itself never receives test-only binaries. Run from an
     # unrelated working directory so lookup cannot accidentally use source files.
     with tempfile.TemporaryDirectory(prefix="ChemLab-smoke-") as tmp:
+        env["LOCALAPPDATA"] = str(Path(tmp) / "local-data")
         folder = Path(tmp) / "ChemLab 배포"
         shutil.copytree(args.package, folder)
         shutil.copy2(args.gui_tests, folder / "ChemistryGuiTests.exe")
@@ -98,6 +99,12 @@ def main():
         if not all(checks):
             raise RuntimeError("Packaged chemistry mismatch, see worker.jsonl")
         print(f"{len(results)} packaged worker responses verified.", flush=True)
+        table = Path(__file__).resolve().parents[2] / "engines/nuclear/nubase2020.txt"
+        missing = subprocess.run([worker], input=b'{"id":"missing","physics":{"operation":"nuclide","query":"C-14"}}\n',
+                                 capture_output=True, cwd=tmp, env=env, check=True, timeout=30)
+        if json.loads(missing.stdout).get("ok") is not False:
+            raise RuntimeError("Nuclide data was available before installation.")
+        subprocess.run([worker, "--install-nubase", table], cwd=tmp, env=env, check=True, timeout=30)
         env["CHEMLAB_TEST_CAPTURE"] = str(evidence / "viewport.png")
         env["CHEMLAB_ENSEMBLE_CAPTURE"] = str(evidence / "ensemble.png")
         env["CHEMLAB_SAMPLING_CAPTURE"] = str(evidence / "sampling.png")

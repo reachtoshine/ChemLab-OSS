@@ -8,8 +8,8 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-VERSION = "1.0.0-rc.2"
 ROOT = Path(__file__).resolve().parents[2]
+VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
 
 
 def digest(path):
@@ -23,18 +23,18 @@ def dump(path, value):
 
 def source_manifest(root):
     paths = {p for p in root.iterdir() if p.name in
-             {"CMakeLists.txt", "requirements.txt", "requirements-build.txt", "THIRD_PARTY_NOTICES.md", "LICENSE"}}
-    paths.update(root / rel for rel in ("docs/physics-data.md", "docs/publication.md", "docs/release-1.0.0-rc.2.md",
+             {"CMakeLists.txt", "VERSION", "requirements.txt", "requirements-build.txt", "THIRD_PARTY_NOTICES.md", "LICENSE"}}
+    paths.update(root / rel for rel in ("docs/physics-data.md", "docs/publication.md", f"docs/release-{VERSION}.md",
                                       "docs/licenses/GPL-3.0.txt") if (root / rel).is_file())
     for folder in ("app", "ui", "engines", "packaging", "assets", "resources", "tests"):
         for p in (root / folder).rglob("*"):
-            if p.is_file() and "__pycache__" not in p.parts and p.suffix.lower() in {
+            if p.is_file() and p.name != "nubase2020.txt" and "__pycache__" not in p.parts and p.suffix.lower() in {
                 ".cpp", ".h", ".py", ".qml", ".js", ".mjs", ".ts", ".svg", ".ico", ".rc", ".qrc", ".conf",
                 ".json", ".txt", ".ps1", ".nsi", ".md", ".mol", ".csv",
             }:
                 paths.add(p)
     for name in ("r10-butane", "r11-history", "r11-mapped", "r11-xenon", "r12-accepted", "r13-simulation",
-                 "r14-exploration", "r15-physics"):
+                 "r14-exploration", "r15-physics", "web-ethanol"):
         fixture = root / "tests/fixtures" / (name + ".chemlab")
         if fixture.exists():
             paths.add(fixture)

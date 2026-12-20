@@ -1,7 +1,23 @@
 import pytest
+from pathlib import Path
 
 from engines.nuclear.nuclides import catalog, explore
+from engines.nuclear.prepare_nuclides import install_table, installed_table, read_verified_table
 from engines.nuclear.reactions import EXAMPLES
+
+
+def test_optional_nubase_install_keeps_verified_bytes(tmp_path, monkeypatch):
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "한글 사용자"))
+    original = Path(__file__).resolve().parents[1] / "engines/nuclear/nubase2020.txt"
+    installed = install_table(original)
+    assert installed == installed_table()
+    assert read_verified_table(installed) == original.read_bytes()
+
+    invalid = tmp_path / "wrong.txt"
+    invalid.write_text("invalid")
+    with pytest.raises(ValueError, match="SHA-256"):
+        install_table(invalid)
+    assert read_verified_table(installed) == original.read_bytes()
 
 
 def test_catalog_identity_and_missing_values():

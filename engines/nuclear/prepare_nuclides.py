@@ -1,14 +1,42 @@
 """Reproduce the pinned table and the names derived from ChemLab's element catalog."""
 import hashlib
+import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import urllib.request
 
 HERE = Path(__file__).resolve().parent
 SOURCE = "https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt"
 MIRROR = "https://amdc.impcas.ac.cn/masstables/Ame2020/nubase_4.mas20"
 DIGEST = "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859"
+MAX_BYTES = 1_000_000
+
+
+def installed_table():
+    local = os.environ.get("LOCALAPPDATA")
+    directory = Path(local) / "ChemLab" / "data" if local else Path.home() / ".local" / "share" / "ChemLab"
+    return directory / "nubase2020.txt"
+
+
+def read_verified_table(path):
+    with Path(path).open("rb") as source:
+        data = source.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != DIGEST:
+        raise ValueError("NUBASE2020 원본 SHA-256이 일치하지 않습니다.")
+    return data
+
+
+def install_table(path=None):
+    data = download_table() if path is None else read_verified_table(path)
+    target = installed_table()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix="nubase-") as folder:
+        pending = Path(folder) / target.name
+        pending.write_bytes(data)
+        pending.replace(target)
+    return target
 
 
 def download_table():
@@ -16,11 +44,11 @@ def download_table():
     for url in (SOURCE, MIRROR):
         try:
             with urllib.request.urlopen(url, timeout=30) as response:
-                data = response.read(1_000_000)
+                data = response.read(MAX_BYTES + 1)
         except OSError as error:
             failures.append(f"{url}: {error}")
             continue
-        if hashlib.sha256(data).hexdigest() == DIGEST:
+        if len(data) <= MAX_BYTES and hashlib.sha256(data).hexdigest() == DIGEST:
             return data
         failures.append(f"{url}: checksum mismatch")
     raise RuntimeError("Could not download the pinned NUBASE2020 table. " + "; ".join(failures))

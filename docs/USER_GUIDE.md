@@ -1,5 +1,14 @@
 # User guide
 
+## Optional Windows nuclide data
+
+In PowerShell opened in the application directory, run
+`.\worker\ChemLabWorker.exe --install-nubase` and restart ChemLab.
+The command retrieves the original NUBASE2020 table, verifies the pinned
+SHA-256 and saves it in `%LOCALAPPDATA%\ChemLab\data`. For an offline
+installation, pass the original file path after `--install-nubase`.
+Chemistry workflows are available without this data.
+
 ## Install an internal Windows candidate
 
 Obtain the assets and `SHA256SUMS` from the maintainer. Compare each filename's entry with `Get-FileHash -Algorithm SHA256 <path-to-exe-or-zip>`. Confirm provenance through the distribution channel. The internal candidates are unsigned.
