@@ -57,7 +57,11 @@ def verify(payload, artifacts):
     with tempfile.TemporaryDirectory(prefix="ChemLab-setup-") as temp:
         target = Path(temp) / "설치 확인"
         # NSIS parses everything after the final /D= literally, including spaces.
-        subprocess.run(f'"{setup}" /S /D={target}', check=True, timeout=300, cwd=temp, env=clean)
+        declined = subprocess.run(f'"{setup}" /S /D={target}', timeout=30, cwd=temp, env=clean)
+        if declined.returncode != 2 or target.exists() or install_location() is not None:
+            raise RuntimeError("Silent installation did not reject missing Microsoft runtime consent")
+        subprocess.run(f'"{setup}" /S /ACCEPT-MICROSOFT-RUNTIME=1 /D={target}',
+                       check=True, timeout=300, cwd=temp, env=clean)
         try:
             if install_location() != target or not shortcut.is_file():
                 raise RuntimeError("Install registration or Start Menu shortcut missing")
@@ -66,6 +70,8 @@ def verify(payload, artifacts):
                     raise RuntimeError(f"Installed file mismatch: {p.name}")
             if not (target / "licenses/NSIS-COPYING.txt").is_file():
                 raise RuntimeError("Installer license missing")
+            if not (target / "licenses/MICROSOFT-RUNTIME-TERMS.txt").is_file():
+                raise RuntimeError("Microsoft runtime terms missing")
             request = '{"id":"setup","smiles":"CCO"}\n'
             worker = subprocess.run([target / "worker/ChemLabWorker.exe"], input=request.encode(),
                                     stdout=subprocess.PIPE, check=True, cwd=temp, env=clean, timeout=30)

@@ -1,0 +1,25 @@
+Microsoft Distributable Code
+
+This package contains Microsoft Distributable Code in its bundled Windows
+runtime and dependencies. That code is copyright Microsoft Corporation.
+By accepting, you agree to the following terms for that Microsoft code.
+
+Use it as part of this application on Microsoft operating systems, run-time
+technologies, or application platforms. Preserve its copyright, trademark,
+and patent notices. Do not use Microsoft's trademarks to imply endorsement
+or include the Microsoft code in malicious, deceptive, or unlawful software.
+
+Any further redistribution requires applicable permission from Microsoft.
+Keep the Microsoft code in object form as part of the application and
+require recipients to agree to terms that protect it at least as much as
+the applicable Microsoft Distributable Code terms. Do not subject the
+Microsoft code to a license that requires disclosure of its source or
+grants everyone the right to modify it. Comply with applicable export law.
+
+Microsoft's applicable redistribution terms are described at
+https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/
+and https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution.
+
+These terms apply only to Microsoft Distributable Code. ChemLab is licensed
+under GPL-3.0-only. That license and the licenses of Python and the other
+components are in the installed licenses directory and the release source.

@@ -7,7 +7,10 @@ The [web edition](https://reachtoshine.github.io/ChemLab-OSS/app/) covers
 browser-local workflows documented in the [feature matrix](WEB_FEATURE_PARITY.md).
 
 The Windows installer is per-user and requires a compatible Microsoft Visual C++
-x64 Redistributable. Compare its SHA-256 with the release's SHA256SUMS
+x64 Redistributable. The installer asks users to agree to the terms for the
+bundled Microsoft Distributable Code. For unattended installation, review
+`packaging/windows/ms-runtime-terms.txt` and pass `/S /ACCEPT-MICROSOFT-RUNTIME=1`
+only after accepting those terms. Compare its SHA-256 with the release's SHA256SUMS
 before running it. See the [installation and nuclide data instructions](USER_GUIDE.md).
 The optional NUBASE file is installed separately from its distributor and
 verified before use.

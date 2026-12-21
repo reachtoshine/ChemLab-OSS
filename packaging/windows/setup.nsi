@@ -5,6 +5,7 @@ SetCompressor /SOLID zlib
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !include "WordFunc.nsh"
+!include "FileFunc.nsh"
 Name "ChemLab ${VERSION}"
 OutFile "${OUTPUT_EXE}"
 InstallDir "$LOCALAPPDATA\Programs\ChemLab-${VERSION}"
@@ -13,6 +14,8 @@ InstallDir "$LOCALAPPDATA\Programs\ChemLab-${VERSION}"
 !define PROGID "ChemLab.Project.${VERSION}"
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
+!define MUI_LICENSEPAGE_CHECKBOX
+!insertmacro MUI_PAGE_LICENSE "${__FILEDIR__}\ms-runtime-terms.txt"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -24,6 +27,14 @@ InstallDir "$LOCALAPPDATA\Programs\ChemLab-${VERSION}"
 Function .onInit
     SetRegView 64
     SetShellVarContext current
+    IfSilent 0 runtime_terms_accepted
+    ${GetParameters} $R0
+    ${GetOptions} $R0 "/ACCEPT-MICROSOFT-RUNTIME=" $R1
+    ${If} $R1 != "1"
+        SetErrorLevel 2
+        Abort
+    ${EndIf}
+    runtime_terms_accepted:
     ${IfNot} ${RunningX64}
         MessageBox MB_ICONSTOP "64비트 Windows가 필요합니다." /SD IDOK
         Abort
@@ -63,6 +74,7 @@ Section "ChemLab 프로그램 및 시작 메뉴" Main
     File /r "${PAYLOAD}\*.*"
     SetOutPath "$INSTDIR\licenses"
     File /oname=NSIS-COPYING.txt "${NSISDIR}\COPYING"
+    File /oname=MICROSOFT-RUNTIME-TERMS.txt "${__FILEDIR__}\ms-runtime-terms.txt"
     SetOutPath "$INSTDIR"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     CreateShortcut "$SMPROGRAMS\${PRODUCT}.lnk" "$INSTDIR\ChemLab.exe"
@@ -100,6 +112,7 @@ Section "Uninstall"
         Delete "$DESKTOP\${PRODUCT}.lnk"
     ${EndIf}
     Delete "$INSTDIR\licenses\NSIS-COPYING.txt"
+    Delete "$INSTDIR\licenses\MICROSOFT-RUNTIME-TERMS.txt"
     RMDir "$INSTDIR\licenses"
     ReadRegDWORD $1 HKCU "${UNINSTALL_KEY}" "FileAssociation"
     ${If} $1 == 1
